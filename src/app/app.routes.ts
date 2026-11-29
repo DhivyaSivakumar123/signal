@@ -6,6 +6,7 @@ export const routes: Routes = [
   { path: '', redirectTo: '/app/triage', pathMatch: 'full' },
   { path: 'login', loadComponent: () => import('./features/auth/login/login.component').then(m => m.LoginComponent) },
   { path: 'oauth-callback', loadComponent: () => import('./features/auth/oauth-callback/oauth-callback.component').then(m => m.OAuthCallbackComponent) },
+  { path: 'service-exhausted', loadComponent: () => import('./features/service-exhausted/service-exhausted.component').then(m => m.ServiceExhaustedComponent) },
   { path: 'onboarding', canActivate: [authGuard], loadComponent: () => import('./features/onboarding/onboarding.component').then(m => m.OnboardingComponent) },
   {
     path: 'app',

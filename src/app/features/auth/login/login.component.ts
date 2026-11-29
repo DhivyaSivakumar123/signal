@@ -1,17 +1,25 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { AuthActions } from '../../../state/auth/auth.actions';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterModule],
   template: `
     <div class="login-container">
       <div class="login-card">
         <h1 class="brand">SIGNAL</h1>
         <p class="tagline">Cut through the noise.</p>
+
+        <a class="quota-pill" routerLink="/service-exhausted">
+          <span class="quota-pill__dot"></span>
+          <span class="quota-pill__text">Free-Tier Notice: Sandbox Active</span>
+          <span class="quota-pill__arrow">&rarr;</span>
+        </a>
+
         <div class="divider"></div>
         <div class="btn-group">
           <button class="login-btn login-btn--google" (click)="signInWithGoogle()">
@@ -79,7 +87,46 @@ import { AuthActions } from '../../../state/auth/auth.actions';
       font-family: $font-body;
       font-size: $text-sm;
       color: $text-secondary;
-      margin-bottom: $space-6;
+      margin-bottom: $space-4;
+    }
+
+    .quota-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      background: rgba(245, 166, 35, 0.1);
+      border: 1px solid rgba(245, 166, 35, 0.3);
+      border-radius: 9999px;
+      text-decoration: none;
+      cursor: pointer;
+      margin-bottom: $space-4;
+      transition: background 150ms ease, border-color 150ms ease;
+
+      &:hover {
+        background: rgba(245, 166, 35, 0.18);
+        border-color: rgba(245, 166, 35, 0.5);
+      }
+
+      &__dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: #F5A623;
+        box-shadow: 0 0 6px #F5A623;
+      }
+
+      &__text {
+        font-family: $font-display;
+        font-size: 11px;
+        color: #F5A623;
+        font-weight: $weight-medium;
+      }
+
+      &__arrow {
+        font-size: 11px;
+        color: #F5A623;
+      }
     }
     
     .divider {
